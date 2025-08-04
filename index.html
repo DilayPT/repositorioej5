@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Datos Básicos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="contenedor" id="contenedor"></div>
+  <script src="data.js"></script>
+  <script>
+    const contenedor = document.getElementById('contenedor');
+    datos.forEach(dato => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <div class="nombre">${dato.nombre}</div>
+        <div class="descripcion">${dato.descripcion}</div>
+        <div class="${dato.activo ? 'activo' : 'inactivo'}">
+          ${dato.activo ? 'Activo' : 'Inactivo'}
+        </div>
+      `;
+      contenedor.appendChild(div);
+    });
+  </script>
+</body>
+</html>
